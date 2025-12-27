@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DIOR Single Page Application</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <style>
+      /* 全局样式 */
+      .spa-container {
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* 页面容器样式 - 所有页面默认隐藏 */
+      .spa-page {
+        display: none;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      /* 当前活动页面显示 */
+      .spa-page.active {
+        display: block;
+      }
+
+      /* 音频开关样式（默认显示，避免按钮不可见） */
+      .sound {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .playSound, .stopSound {
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        color: #fff;
+      }
+    </style>
+
+    <!-- 各页面样式隔离 - 使用独特前缀 -->
+    <link
+      rel="stylesheet"
+      href="css/index.css"
+      class="page-style"
+      data-page="index"
+    />
+    <link
+      rel="stylesheet"
+      href="css/card.css"
+      class="page-style"
+      data-page="card"
+    />
+    <link
+      rel="stylesheet"
+      href="css/product.css"
+      class="page-style"
+      data-page="product"
+    />
+    <link
+      rel="stylesheet"
+      href="css/productTwo.css"
+      class="page-style"
+      data-page="productTwo"
+    />
+    <link
+      rel="stylesheet"
+      href="css/productThere.css"
+      class="page-style"
+      data-page="productThere"
+    />
+    <link
+      rel="stylesheet"
+      href="css/colorDisplay.css"
+      class="page-style"
+      data-page="colorDisplay"
+    />
+    <link
+      rel="stylesheet"
+      href="css/colorDisplayTwo.css"
+      class="page-style"
+      data-page="colorDisplayTwo"
+    />
+    <link
+      rel="stylesheet"
+      href="css/colorDisplayThere.css"
+      class="page-style"
+      data-page="colorDisplayThere"
+    />
+  </head>
+  <body>
+    <div class="spa-container">
+      <!-- 加载页面 -->
+      <div id="page-index" class="spa-page active">
+        <div class="container index-container">
+          <div class="title">
+            <h1>DIOR</h1>
+            <p>You can dare with Dior!</p>
+          </div>
+          <!-- 中间区域 -->
+          <div class="animateLoad">
+            <div class="animateBk"></div>
+            <p class="number">0%</p>
+            <p class="loading">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡牌页面 -->
+      <div id="page-card" class="spa-page">
+        <div class="container card-container">
+          <div class="title">
+            <h1>DIOR</h1>
+            <p>Unveil Your Elegance — Choose Your Dior Experience</p>
+          </div>
+
+          <!-- 卡牌 -->
+          <div class="card" onmousedown="playAudio()">
+            <a href="javascript:navigateTo('product')">
+              <div class="card-item">
+                <div class="card-front"></div>
+                <div class="card-back"></div>
+              </div>
+            </a>
+
+            <a href="javascript:navigateTo('productThere')">
+              <div class="card-item">
+                <div class="card-front"></div>
+                <div class="card-back"></div>
+              </div>
+            </a>
+
+            <a href="javascript:navigateTo('productTwo')">
+              <div class="card-item">
+                <div class="card-front"></div>
+                <div class="card-back"></div>
+              </div>
+            </a>
+          </div>
+          <!-- 花 -->
+          <div class="buttonFlower">
+            <div class="flower-item"></div>
+            <div class="flower-item"></div>
+            <div class="flower-item"></div>
+            <div class="flower-item"></div>
+            <div class="flower-item"></div>
+            <div class="flower-item"></div>
+            <div class="flower-item"></div>
+            <div class="flower-item"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- product页面 -->
+      <div id="page-product" class="spa-page">
+        <div class="container product-container">
+          <main>
+            <h1>Dior Addict Lip Maximizer</h1>
+            <p class="text">
+              Plumping Gloss - Instant and Long-Term Volume Effect - 24h
+              Hydration
+            </p>
+            <div class="color" onclick="playAudio()">
+              <div class="color-item">
+                <img
+                  src="./images/产品1素材内容/颜色1.png"
+                  alt=""
+                  data-index="1"
+                />
+                <p>01</p>
+              </div>
+              <div class="color-item">
+                <img
+                  src="./images/产品1素材内容/颜色2.png"
+                  alt=""
+                  data-index="2"
+                />
+                <p>02</p>
+              </div>
+              <div class="color-item">
+                <img
+                  src="./images/产品1素材内容/颜色3.png"
+                  alt=""
+                  data-index="3"
+                />
+                <p>03</p>
+              </div>
+              <div class="color-item">
+                <img
+                  src="./images/产品1素材内容/颜色4.png"
+                  alt=""
+                  data-index="4"
+                />
+                <p>04</p>
+              </div>
+            </div>
+          </main>
+          <!-- 口红 -->
+          <aside class="lipstick"></aside>
+          <!-- 蝴蝶 -->
+          <aside class="butterfly" onmousedown="playAudio()">
+            <div class="leftButterfly"></div>
+            <div class="mainButterfly"></div>
+            <div class="rightButterfly"></div>
+          </aside>
+
+          <!-- 返回 -->
+          <div class="back" onmousedown="playAudio()">
+            <a href="javascript:navigateTo('card')">
+              <img src="./images/返回按钮图标.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- productTwo页面 -->
+      <div id="page-productTwo" class="spa-page">
+        <div class="container productTwo-container">
+          <main>
+            <h1>Dior Addict Lip Maximizer</h1>
+            <p class="text">
+              Plumping Gloss - Instant and Long-Term Volume Effect - 24h
+              Hydration
+            </p>
+            <div class="color" onclick="playAudio()">
+              <div class="color-item">
+                <img
+                  src="./images/产品1素材内容/颜色1.png"
+                  alt=""
+                  data-index="1"
+                />
+                <p>01</p>
+              </div>
+              <div class="color-item">
+                <img
+                  src="./images/产品1素材内容/颜色2.png"
+                  alt=""
+                  data-index="2"
+                />
+                <p>02</p>
+              </div>
+              <div class="color-item">
+                <img
+                  src="./images/产品1素材内容/颜色3.png"
+                  alt=""
+                  data-index="3"
+                />
+                <p>03</p>
+              </div>
+              <div class="color-item">
+                <img
+                  src="./images/产品1素材内容/颜色4.png"
+                  alt=""
+                  data-index="4"
+                />
+                <p>04</p>
+              </div>
+            </div>
+          </main>
+          <!-- 口红 -->
+          <aside class="lipstick"></aside>
+          <!-- 飞机 -->
+          <aside class="butterfly"></aside>
+
+          <!-- 返回 -->
+          <div class="back" onmousedown="playAudio()">
+            <a href="javascript:navigateTo('card')">
+              <img src="./images/返回按钮图标.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- productThere页面 -->
+      <div id="page-productThere" class="spa-page">
+        <div class="container productThere-container">
+          <main>
+            <h1>Dior Forever Foundation</h1>
+            <p class="text">
+              Clean Matte Foundation - 24h Wear - No Transfer - Concentrated in
+              Skincare
+            </p>
+            <div class="color">
+              <div class="color-item">
+                <img src="./images/产品3素材内容/色号0.png" alt="" />
+                <p>0N Neutral</p>
+              </div>
+              <div class="color-item">
+                <img src="./images/产品3素材内容/色号1.png" alt="" />
+                <p>1N Neutral</p>
+              </div>
+              <div class="color-item">
+                <img src="./images/产品3素材内容/色号2.png" alt="" />
+                <p>2N Neutral</p>
+              </div>
+            </div>
+          </main>
+          <!-- 瓶子 -->
+          <aside class="lipstick"  onmousedown="playAudio()"></aside>
+          <!-- 瓶盖 -->
+          <aside class="cap"></aside>
+
+          <a
+            href="javascript:navigateTo('colorDisplayThere')"
+            onmousedown="playAudio()"
+          >
+            <aside class="butterfly"></aside>
+          </a>
+
+          <!-- 返回 -->
+          <div class="back" onmousedown="playAudio()">
+            <a href="javascript:navigateTo('card')">
+              <img src="./images/返回按钮图标.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- colorDisplay页面 -->
+      <div id="page-colorDisplay" class="spa-page">
+        <div class="container colorDisplay-container">
+          <main>
+            <h1>Color Display</h1>
+            <p class="text">
+              Dior Addict Lip Maximizer is the iconic Dior gloss, genuine
+              hydrating and plumping lip care with a maximum volume effect.
+              Infused with cherry oil and hyaluronic acid, its formula is
+              composed of 90%* natural-origin ingredients.
+            </p>
+            <div class="color">
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品1素材内容/颜色01.jpg" alt="" />
+                </div>
+                <div class="bkColor"></div>
+                <p>01</p>
+              </div>
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品1素材内容/颜色02.jpg" alt="" />
+                </div>
+                <div class="bkColor"></div>
+                <p>02</p>
+              </div>
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品1素材内容/颜色03.jpg" alt="" />
+                </div>
+                <div class="bkColor"></div>
+                <p>03</p>
+              </div>
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品1素材内容/颜色04.jpg" alt="" />
+                </div>
+                <div class="bkColor"></div>
+                <p>04</p>
+              </div>
+            </div>
+          </main>
+
+          <!-- 返回 -->
+          <div class="back" onmousedown="playAudio()">
+            <a href="javascript:navigateTo('product')">
+              <img src="./images/返回按钮图标.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- colorDisplayTwo页面 -->
+      <div id="page-colorDisplayTwo" class="spa-page">
+        <div class="container colorDisplayTwo-container">
+          <main>
+            <h1>Color Display</h1>
+            <p class="text">
+              Dior Addict is the Dior shine lipstick designed like a fashion
+              accessory, with a formula now composed of 90%* natural-origin
+              ingredients, housed in an ultra-couture and refillable case.
+            </p>
+            <div class="color">
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品2素材内容/颜色展示图1.jpg" alt="" />
+                </div>
+                <div class="bkColor"></div>
+                <p>01</p>
+              </div>
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品2素材内容/颜色展示图2.jpg" alt="" />
+                </div>
+                <div class="bkColor"></div>
+                <p>02</p>
+              </div>
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品2素材内容/颜色展示图3.jpg" alt="" />
+                </div>
+                <div class="bkColor"></div>
+                <p>03</p>
+              </div>
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品2素材内容/颜色展示图4.jpg" alt="" />
+                </div>
+                <div class="bkColor"></div>
+                <p>04</p>
+              </div>
+            </div>
+          </main>
+
+          <!-- 返回 -->
+          <div class="back" onmousedown="playAudio()">
+            <a href="javascript:navigateTo('productTwo')">
+              <img src="./images/返回按钮图标.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- colorDisplayThere页面 -->
+      <div id="page-colorDisplayThere" class="spa-page">
+        <div class="container colorDisplayThere-container">
+          <main>
+            <h1>Color Display</h1>
+            <p class="text">
+              Dior Forever is the no-transfer Dior foundation that gives the
+              complexion 24h* of high perfection without touch-ups and enhances
+              its natural matte finish. It evens out the complexion, visibly
+              tightens pores, smooths the skin and controls shine.
+            </p>
+            <div class="color">
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品3素材内容/色号0展示图.png" alt="" />
+                </div>
+                <p>0N Neutral</p>
+              </div>
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品3素材内容/色号1展示图.png" alt="" />
+                </div>
+                <p>1N Neutral</p>
+              </div>
+              <div class="color-item">
+                <div class="diagram">
+                  <img src="./images/产品3素材内容/色号2展示图.png" alt="" />
+                </div>
+                <p>2N Neutral</p>
+              </div>
+            </div>
+          </main>
+
+          <!-- 返回 -->
+          <div class="back" onmousedown="playAudio()">
+            <a href="javascript:navigateTo('productThere')">
+              <img src="./images/返回按钮图标.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 背景音乐元素（移除autoplay，避免自动播放被拦截） -->
+    <audio id="bgMusic" loop>
+      <source src="./audio/backgroundAudio.mp3" type="audio/mpeg" />
+      你的浏览器不支持音频播放
+    </audio>
+
+    <!-- 点击音效元素 -->
+    <audio id="clickAudio" src="./audio/clickAudio.mp3"></audio>
+
+    <!-- 右下角音频开关 -->
+    <div class="sound">
+      <button class="playSound"></button>
+      <button class="stopSound"></button>
+    </div>
+
+    <script>
+      // 获取元素
+      const bgMusic = document.querySelector('#bgMusic');
+      const playSound = document.querySelector('.playSound');
+      const stopSound = document.querySelector('.stopSound');
+      const clickAudio = document.querySelector('#clickAudio');
+
+      // 背景音乐播放按钮（添加异常捕获，解决AbortError报错）
+      playSound.onclick = async function(){
+          console.log('play background music');
+          try {
+              await bgMusic.play(); // 异步播放，捕获异常
+              console.log('背景音乐播放成功');
+          } catch (error) {
+              console.error('背景音乐播放失败：', error);
+              // 播放失败时重置暂停状态，避免异常
+              bgMusic.pause();
+          }
+      };
+
+      // 背景音乐暂停按钮
+      stopSound.onclick = function(){
+          console.log('pause background music');
+          bgMusic.pause();
+      };
+
+      // 页面加载完成后初始化首页
+      window.addEventListener("load", function () {
+        initIndex();
+      });
+    
+      // 页面导航函数
+      function navigateTo(pageId) {
+        // 隐藏所有页面
+        document.querySelectorAll(".spa-page").forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        // 显示目标页面
+        const targetPage = document.getElementById(`page-${pageId}`);
+        if (targetPage) {
+          targetPage.classList.add("active");
+
+          // 执行页面特定初始化
+          const initFuncName = `init${pageId.charAt(0).toUpperCase() + pageId.slice(1)}`;
+          if (window[initFuncName] && typeof window[initFuncName] === 'function') {
+            window[initFuncName]();
+          }
+        }
+      }
+
+      // 点击音效播放（添加异常捕获，避免报错）
+      function playAudio(){
+        try {
+            // 重置音频播放位置，避免连续点击时音效不播放
+            clickAudio.currentTime = 0;
+            clickAudio.play();
+            console.log('点击音效播放成功');
+        } catch (error) {
+            console.error('点击音效播放失败：', error);
+        }
+      }
+
+      // 初始化首页功能
+      function initIndex() {
+        const dom = document.querySelector("#page-index .animateBk");
+        const canvas = document.createElement("canvas");
+        
+        canvas.width = 2750;
+        canvas.height = 200;
+        dom.appendChild(canvas);
+
+        const ctx = canvas.getContext("2d");
+        const numberElement = document.querySelector("#page-index .number");
+        const animateLoadElement = document.querySelector(
+          "#page-index .animateLoad"
+        );
+
+        // 离屏Canvas缓存背景
+        const offscreenCanvas = document.createElement("canvas");
+        offscreenCanvas.width = canvas.width;
+        offscreenCanvas.height = canvas.height;
+        const offscreenCtx = offscreenCanvas.getContext("2d");
+
+        // 存储完整路径和准确长度
+        let totalPathLength = 0;
+
+        /**
+         * 创建一条连续的曲线路径（9条曲线无缝连接）
+         */
+        function createContinuousPath() {
+          const path = new Path2D();
+
+          // 第1条曲线（类型1）
+          path.moveTo(0, 160);
+          path.quadraticCurveTo(60, 210, 90, 80);
+          path.bezierCurveTo(140, 70, 60, 140, 40, 90);
+          path.bezierCurveTo(80, 70, 70, 130, 120, 150);
+          path.bezierCurveTo(140, 150, 140, 150, 160, 120);
+
+          // 连接到第2条曲线（类型2）
+          path.bezierCurveTo(180, 100, 220, 140, 310, 160);
+
+          // 第2条曲线（类型2）
+          path.quadraticCurveTo(360, 160, 410, 110);
+          path.bezierCurveTo(380, 70, 360, 210, 460, 150);
+
+          // 连接到第3条曲线（类型1）
+          path.bezierCurveTo(490, 140, 530, 160, 610, 160);
+
+          // 第3条曲线（类型1）
+          path.quadraticCurveTo(670, 210, 700, 80);
+          path.bezierCurveTo(750, 70, 670, 140, 650, 90);
+          path.bezierCurveTo(690, 70, 680, 130, 730, 150);
+          path.bezierCurveTo(750, 150, 750, 150, 770, 120);
+
+          // 连接到第4条曲线（类型2）
+          path.bezierCurveTo(790, 100, 830, 140, 920, 160);
+
+          // 第4条曲线（类型2）
+          path.quadraticCurveTo(970, 160, 1020, 110);
+          path.bezierCurveTo(990, 70, 970, 210, 1070, 150);
+
+          // 连接到第5条曲线（类型1）
+          path.bezierCurveTo(1100, 140, 1140, 160, 1220, 160);
+
+          // 第5条曲线（类型1）
+          path.quadraticCurveTo(1280, 210, 1310, 80);
+          path.bezierCurveTo(1360, 70, 1280, 140, 1260, 90);
+          path.bezierCurveTo(1300, 70, 1290, 130, 1340, 150);
+          path.bezierCurveTo(1360, 150, 1360, 150, 1380, 120);
+
+          // 连接到第6条曲线（类型2）
+          path.bezierCurveTo(1400, 100, 1440, 140, 1530, 160);
+
+          // 第6条曲线（类型2）
+          path.quadraticCurveTo(1580, 160, 1630, 110);
+          path.bezierCurveTo(1600, 70, 1580, 210, 1680, 150);
+
+          // 连接到第7条曲线（类型1）
+          path.bezierCurveTo(1710, 140, 1750, 160, 1830, 160);
+
+          // 第7条曲线（类型1）
+          path.quadraticCurveTo(1890, 210, 1920, 80);
+          path.bezierCurveTo(1970, 70, 1890, 140, 1870, 90);
+          path.bezierCurveTo(1910, 70, 1900, 130, 1950, 150);
+          path.bezierCurveTo(1970, 150, 1970, 150, 1990, 120);
+
+          // 连接到第8条曲线（类型2）
+          path.bezierCurveTo(2010, 100, 2050, 140, 2140, 160);
+
+          // 第8条曲线（类型2）
+          path.quadraticCurveTo(2190, 160, 2240, 110);
+          path.bezierCurveTo(2210, 70, 2190, 210, 2290, 150);
+
+          // 连接到第9条曲线（类型1）
+          path.bezierCurveTo(2320, 140, 2360, 160, 2440, 160);
+
+          // 第9条曲线（类型1）
+          path.quadraticCurveTo(2500, 210, 2530, 80);
+          path.bezierCurveTo(2580, 70, 2500, 140, 2480, 90);
+          path.bezierCurveTo(2520, 70, 2510, 130, 2560, 150);
+          path.bezierCurveTo(2580, 150, 2580, 150, 2600, 120);
+
+          return path;
+        }
+
+        /**
+         * 使用getTotalLength模拟方法测量路径长度
+         */
+        function getPathTotalLength() {
+          // 创建一个SVG path元素来测量长度
+          const svgNS = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(svgNS, "svg");
+          svg.style.position = "absolute";
+          svg.style.left = "-9999px";
+          svg.style.top = "-9999px";
+          svg.style.width = "0";
+          svg.style.height = "0";
+          document.body.appendChild(svg);
+
+          const path = document.createElementNS(svgNS, "path");
+
+          // 将Canvas路径转换为SVG路径
+          const svgPath =
+            "M0,160 Q60,210 90,80 C140,70 60,140 40,90 C80,70 70,130 120,150 C140,150 140,150 160,120 C180,100 220,140 310,160 Q360,160 410,110 C380,70 360,210 460,150 C490,140 530,160 610,160 Q670,210 700,80 C750,70 670,140 650,90 C690,70 680,130 730,150 C750,150 750,150 770,120 C790,100 830,140 920,160 Q970,160 1020,110 C990,70 970,210 1070,150 C1100,140 1140,160 1220,160 Q1280,210 1310,80 C1360,70 1280,140 1260,90 C1300,70 1290,130 1340,150 C1360,150 1360,150 1380,120 C1400,100 1440,140 1530,160 Q1580,160 1630,110 C1600,70 1580,210 1680,150 C1710,140 1750,160 1830,160 Q1890,210 1920,80 C1970,70 1890,140 1870,90 C1910,70 1900,130 1950,150 C1970,150 1970,150 1990,120 C2010,100 2050,140 2140,160 Q2190,160 2240,110 C2210,70 2190,210 2290,150 C2320,140 2360,160 2440,160 Q2500,210 2530,80 C2580,70 2500,140 2480,90 C2520,70 2510,130 2560,150 C2580,150 2580,150 2600,120";
+
+          path.setAttribute("d", svgPath);
+          path.setAttribute("stroke", "black");
+          path.setAttribute("stroke-width", "5");
+          path.setAttribute("fill", "none");
+
+          svg.appendChild(path);
+
+          // 获取路径长度
+          const length = path.getTotalLength();
+
+          // 清理
+          document.body.removeChild(svg);
+
+          return length;
+        }
+
+        /**
+         * 绘制背景到离屏Canvas（仅执行一次）
+         */
+        function drawBackgroundToOffscreen() {
+          offscreenCtx.clearRect(
+            0,
+            0,
+            offscreenCanvas.width,
+            offscreenCanvas.height
+          );
+          offscreenCtx.strokeStyle = "#e0e0e0";
+          offscreenCtx.lineWidth = 5;
+          offscreenCtx.lineCap = "round";
+          offscreenCtx.lineJoin = "round";
+
+          // 绘制完整路径作为背景
+          const backgroundPath = createContinuousPath();
+          offscreenCtx.stroke(backgroundPath);
+
+          // 使用SVG方法准确测量路径长度
+          totalPathLength = getPathTotalLength();
+          console.log("路径总长度:", totalPathLength);
+        }
+
+        /**
+         * 绘制进度（使用一条连续的路径）
+         */
+        function drawProgress(progress) {
+          // 清空画布
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // 绘制离屏Canvas的背景（灰色曲线）
+          ctx.drawImage(offscreenCanvas, 0, 0);
+
+          // 设置黑色线条样式
+          ctx.strokeStyle = "#000000";
+          ctx.lineWidth = 5;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          // 总进度比例（0-1）
+          const totalProgress = progress / 100;
+
+          // 使用虚线模式绘制部分路径
+          const dashLength = totalPathLength * totalProgress;
+          const dashGap = 100000; // 足够大的间隔
+
+          ctx.setLineDash([dashLength, dashGap]);
+
+          // 绘制完整路径
+          const path = createContinuousPath();
+          ctx.stroke(path);
+
+          ctx.setLineDash([]);
+        }
+
+        /**
+         * 平滑加载动画
+         */
+        function startLoadingAnimation(callback) {
+          let currentProgress = 0;
+          let lastPercentage = -1;
+          const duration = 10000; // 总时长10秒
+          const startTime = Date.now();
+          let animationId = null;
+
+          // 缓动函数
+          function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+          }
+
+          function updateProgress() {
+            const elapsed = Date.now() - startTime;
+            let progressRatio = Math.min(elapsed / duration, 1);
+
+            // 应用缓动函数
+            currentProgress = easeOutCubic(progressRatio) * 100;
+
+            // 确保最后正好是100%
+            if (progressRatio >= 1) {
+              currentProgress = 100;
+              progressRatio = 1;
+            }
+
+            // 优化：只有当百分比变化时才更新DOM
+            const currentPercentage = Math.round(currentProgress);
+            if (currentPercentage !== lastPercentage) {
+              numberElement.textContent = `${currentPercentage}%`;
+              lastPercentage = currentPercentage;
+            }
+
+            // 绘制进度
+            drawProgress(currentProgress);
+
+            if (progressRatio < 1) {
+              animationId = requestAnimationFrame(updateProgress);
+            } else {
+              // 动画完成，跳转到卡牌页面
+              currentProgress = 100;
+              numberElement.textContent = "100%";
+              drawProgress(100);
+
+              if (typeof callback === "function") {
+                setTimeout(callback, 300);
+              }
+            }
+          }
+
+          animationId = requestAnimationFrame(updateProgress);
+
+          // 返回取消动画的函数
+          return () => {
+            if (animationId) {
+              cancelAnimationFrame(animationId);
+            }
+          };
+        }
+
+        /**
+         * 响应式调整
+         */
+        function resizeCanvas() {
+          const containerWidth = dom.clientWidth;
+          canvas.style.width = `${containerWidth}px`;
+          canvas.style.height = `${containerWidth * (200 / 1500)}px`;
+        }
+
+        // 初始化
+        drawBackgroundToOffscreen();
+        resizeCanvas();
+        drawProgress(0);
+
+        // 启动加载动画
+        const cancelAnimation = startLoadingAnimation(() => {
+          console.log("DIOR 加载动画完成！");
+          navigateTo("card");
+        });
+
+        // 监听窗口 resize 事件
+        window.addEventListener("resize", resizeCanvas);
+      }
+
+      function initProduct() {
+        const butterfly = document.querySelector("#page-product .butterfly");
+        const itemImg = document.querySelectorAll(
+          "#page-product .color-item img"
+        );
+        const lipstick = document.querySelector("#page-product .lipstick");
+
+        butterfly.onclick = function () {
+          this.style.right = "-8vw";
+          this.style.bottom = "100vh";
+          this.style.transform = "scale(0.7)";
+
+          setTimeout(() => {
+            navigateTo("colorDisplay");
+          }, 3000);
+        };
+
+        for (let i = 0; i < itemImg.length; i++) {
+          itemImg[i].onclick = function (e) {
+            lipstick.style.background = `url(./images/产品1素材内容/color${this.dataset.index}.png) no-repeat left top/100%`;
+          };
+        }
+      }
+
+      function initProductTwo() {
+        const butterflyDom = document.querySelector(
+          "#page-productTwo .butterfly"
+        );
+        const itemImg = document.querySelectorAll(
+          "#page-productTwo .color-item img"
+        );
+        const lipstick = document.querySelector("#page-productTwo .lipstick");
+
+        for (let i = 0; i < itemImg.length; i++) {
+          itemImg[i].onclick = function (e) {
+            lipstick.style.background = `url(./images/产品2素材内容/color${this.dataset.index}.png) no-repeat left top/100%`;
+          };
+        }
+
+        butterflyDom.onclick = function () {
+          // 暂停动画
+          this.style.animationPlayState = "paused";
+
+          // 获取当前元素的计算样式
+          const currentTransform = window.getComputedStyle(this).transform;
+          // 强制浏览器重绘
+          void this.offsetWidth;
+
+          // 移除动画，继承当前transform状态
+          this.style.animation = "none";
+          this.style.transform = currentTransform;
+
+          // 延迟设置新transform
+          setTimeout(() => {
+            this.style.transform = "translate3d(15vw, -75vh, 0) scale(.5)";
+          }, 10);
+
+          // 过渡完成后跳转
+          setTimeout(() => {
+            navigateTo("colorDisplayTwo");
+          }, 1500);
+        };
+      }
+
+      function initProductThere() {
+        const lipstick = document.querySelector("#page-productThere .lipstick");
+        const cap = document.querySelector("#page-productThere .cap");
+
+        lipstick.onclick = function () {
+          cap.style.animation = "capAnimation 3s forwards";
+          setTimeout(() => {
+            this.style.animation = "bottle 1s ease-in-out infinite";
+          }, 3000);
+        };
+      }
+    </script>
+  </body>
+</html>

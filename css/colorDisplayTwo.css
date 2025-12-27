@@ -1,0 +1,53 @@
+#page-colorDisplayTwo .container{
+    width: 100%;
+    height: 100vh;
+    background: url('../images/背景图1.jpg') no-repeat left top/100% 100%;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-content: center;
+    padding: 10vh;
+ 
+}
+
+#page-colorDisplayTwo main{
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+    justify-content: center;
+}
+
+#page-colorDisplayTwo .color{
+    width: 100%;
+    display: flex;
+    gap: 3vw;
+    cursor: pointer;
+    justify-content: center;
+}
+
+#page-colorDisplayTwo .color p{
+    font-size: 36px;
+    font-weight: 400;
+    text-align: center;
+}
+#page-colorDisplayTwo .color .bkColor{
+    width: 5vw;
+    height: 6vw;
+    margin: 0 auto;
+    margin-top: 2vh;
+}
+
+#page-colorDisplayTwo .color .color-item:nth-child(1) .bkColor{
+     background: url('../images/产品2素材内容/图标颜色212.png') no-repeat 0 0/100%;
+}
+#page-colorDisplayTwo .color .color-item:nth-child(2) .bkColor{
+         background: url('../images/产品2素材内容/图标颜色652.png') no-repeat 0 0/102%;
+}
+
+#page-colorDisplayTwo .color .color-item:nth-child(3) .bkColor{
+         background: url('../images/产品2素材内容/图标颜色745.png') no-repeat 10px 0/85%;
+}
+
+#page-colorDisplayTwo .color .color-item:nth-child(4) .bkColor{
+         background: url('../images/产品2素材内容/图标颜色922.png') no-repeat 10px 0/82%;
+}

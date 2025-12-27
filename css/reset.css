@@ -1,0 +1,97 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+@font-face {
+    font-family: 'playfair';
+    src: url('../fonts/PlayfairDisplay-Black.ttf');
+}
+@font-face {
+    font-family: 'playfair2';
+    src: url('../fonts/PlayfairDisplay-Regular.ttf');
+}
+@font-face {
+    font-family: 'playfair3';
+    src: url('../fonts/AlimamaAgileVF-Thin.ttf');
+}
+@font-face {
+    font-family: 'playfair4';
+    src: url('../fonts/DingTalk-JinBuTi.ttf');
+}
+
+body{
+    overflow: hidden;
+}
+.none{
+    display: none;
+}
+/* 返回按钮 ☁️ */
+.back{
+    width: 391px;
+    height: 211px;
+    background: url('../images/产品1素材内容/yun.png')no-repeat left top/100%;
+    position: fixed;
+    left: 34px;
+    top: 0;
+}
+
+.back img{
+    width: 119px;;
+    height: 110px;
+    position: absolute;
+    top: 9vh;
+    left: 0;
+}
+
+
+.diagram img{
+    width: 10vw;
+}
+
+/* 标题字体*/
+.container h1{
+    font-family: 'playfair';
+    font-size: 3vw;
+    font-weight: 400;
+    width: 100%;
+}
+.container .text{
+    font-size: 1vw;
+    font-style: italic;
+    font-weight: 400;
+     width: 29%;
+     line-height: 3vh;
+     margin: 10vh 0;
+    font-family: 'playfair2';    
+}
+
+.color-item p{
+    font-family: 'playfair3';
+    font-weight: normal;
+    font-size: 1.2vw !important;
+    font-style: italic;
+}
+
+/* 音频按钮 */
+.sound{
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    
+}
+.sound button{
+    width: 3vw;
+    height: 7vh;
+    cursor: pointer;
+    border: none;
+}
+
+.playSound{
+    background: url("../images/playSound.png") no-repeat left top/100%;
+}
+
+.stopSound{
+     background: url("../images/stopSound.png") no-repeat left top/100%;
+}

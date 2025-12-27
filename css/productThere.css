@@ -1,0 +1,125 @@
+#page-productThere .container{
+    width: 100%;
+    height: 100vh;
+    background: url('../images/背景图1.jpg') no-repeat left top/100% 100%;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    padding-top: 180px;
+    padding-bottom: 263px;
+ 
+}
+
+#page-productThere main{
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+    justify-content: center;
+}
+
+#page-productThere .color{
+    width: 100%;
+    display: flex;
+    gap: 1vw;
+    cursor: pointer;
+    justify-content: center;
+}
+#page-productThere .color p{
+    font-size: 24px;
+    font-weight: 400;
+    text-align: center;
+}
+
+#page-productThere .color .color-item:nth-child(2) p{
+    margin-top: .5vh;
+}
+#page-productThere .color .color-item:nth-child(3) p{
+    margin-top: -0vh;
+}
+
+/* -------------- */
+#page-productThere .color-item{
+    margin-right: 1vw;
+}
+#page-productThere .color-item img{
+    width: 5vw;
+    margin-bottom: 2vh;
+    
+}
+
+#page-productThere .lipstick{
+    width: 10vw;
+    height: 55vh;
+    background: url('../images/产品3素材内容/粉底液.png') no-repeat left top/100%;
+    position: fixed;
+    top: 35vh;
+    left: 5vw;
+    cursor: pointer;
+    /* animation: bottle 1s ease-in-out infinite;  */
+}
+
+#page-productThere .cap{
+     width: 10vw;
+    height: 20vh;
+    background: url('../images/产品3素材内容/粉底液瓶盖.png') no-repeat left top/100%;
+    position: fixed;
+    top: 31.5vh;
+    left: 5.9vw;
+    /* animation: capAnimation 3s forwards; */
+    z-index: 3;
+}
+
+#page-productThere .butterfly{
+    width:15vw;
+    height: 35vh;
+    background: url('../images//产品3素材内容/粉扑素材.png') no-repeat left top/100%;
+    position: fixed;
+    top: 2vw;
+    right: 1vw;
+    transform: rotate(-20deg);
+    animation: powderPuff 1s infinite forwards;
+    
+}
+
+@keyframes powderPuff {
+    0%{
+        transform: rotate(-20deg);  
+    }
+    50%{
+         transform: rotate(20deg);  
+    }
+    100%{
+          transform: rotate(-20deg);  
+    }
+    
+}
+
+/* 瓶盖动画 */
+@keyframes capAnimation {
+    0%{
+        top: 31.5vh;
+         left: 5.9vw;
+    }
+    25%{
+         top: 10.5vh;
+          left: 5.9vw;
+    }
+    50%{
+         top: 10.5vh;
+         left: 15vw;
+    }
+    
+    100%{
+         left: 15vw;
+        top: 63vh;
+    }
+}
+
+/* 瓶子左右摇晃 */
+@keyframes bottle {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(8deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-8deg); }
+    100% { transform: rotate(0deg); }
+}
